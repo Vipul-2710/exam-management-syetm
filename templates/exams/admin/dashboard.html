@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - Exam Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h2 class="mb-4">
+                <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+            </h2>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card" style="border-left: 4px solid #3498db;">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Total Subjects</h5>
+                    <h2 class="card-text" style="color: #3498db;">12</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card" style="border-left: 4px solid #2ecc71;">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Total Questions</h5>
+                    <h2 class="card-text" style="color: #2ecc71;">245</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card" style="border-left: 4px solid #f39c12;">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Question Papers</h5>
+                    <h2 class="card-text" style="color: #f39c12;">8</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card" style="border-left: 4px solid #e74c3c;">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Exam Schedules</h5>
+                    <h2 class="card-text" style="color: #e74c3c;">15</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+        <div class="col-md-12">
+            <h4 class="mb-3"><i class="fas fa-bolt"></i> Quick Actions</h4>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-book fa-2x mb-3" style="color: #3498db;"></i>
+                    <h5 class="card-title">Manage Subjects</h5>
+                    <p class="card-text text-muted"><small>Create and manage academic subjects</small></p>
+                    <a href="#" class="btn btn-sm btn-primary">View Subjects</a>
+                    <a href="#" class="btn btn-sm btn-success">Add Subject</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-question fa-2x mb-3" style="color: #2ecc71;"></i>
+                    <h5 class="card-title">Manage Questions</h5>
+                    <p class="card-text text-muted"><small>Create MCQ and descriptive questions</small></p>
+                    <a href="#" class="btn btn-sm btn-primary">View Questions</a>
+                    <a href="#" class="btn btn-sm btn-success">Add Question</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-file-alt fa-2x mb-3" style="color: #f39c12;"></i>
+                    <h5 class="card-title">Question Papers</h5>
+                    <p class="card-text text-muted"><small>Create and manage question papers</small></p>
+                    <a href="#" class="btn btn-sm btn-primary">View Papers</a>
+                    <a href="#" class="btn btn-sm btn-success">Create Paper</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-calendar-alt fa-2x mb-3" style="color: #e74c3c;"></i>
+                    <h5 class="card-title">Schedule Exams</h5>
+                    <p class="card-text text-muted"><small>Schedule exams and assign students</small></p>
+                    <a href="#" class="btn btn-sm btn-primary">View Schedules</a>
+                    <a href="#" class="btn btn-sm btn-success">Schedule Exam</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-clipboard-list fa-2x mb-3" style="color: #9b59b6;"></i>
+                    <h5 class="card-title">Attendance</h5>
+                    <p class="card-text text-muted"><small>Mark and manage attendance</small></p>
+                    <a href="#" class="btn btn-sm btn-primary">View Reports</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-file-pdf fa-2x mb-3" style="color: #e67e22;"></i>
+                    <h5 class="card-title">Projects</h5>
+                    <p class="card-text text-muted"><small>Manage project reports</small></p>
+                    <a href="#" class="btn btn-sm btn-primary">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="alert alert-info" role="alert">
+                <i class="fas fa-info-circle"></i> <strong>Tip:</strong> Use the navigation menu above to access all admin features.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

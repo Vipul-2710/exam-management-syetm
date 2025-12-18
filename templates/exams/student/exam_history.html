@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Exam History - Exam Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h2><i class="fas fa-history"></i> Exam History</h2>
+            <p class="text-muted">View all exams you have taken</p>
+        </div>
+    </div>
+
+    <!-- Exam Results List -->
+    <div class="row">
+        <div class="col-md-12">
+            {% for result in results %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-7">
+                                <h5 class="card-title">{{ result.exam_schedule.question_paper.subject.name }}</h5>
+                                <p class="card-text text-muted">
+                                    <i class="fas fa-calendar"></i> {{ result.exam_schedule.scheduled_date }}
+                                    <i class="fas fa-clock ms-2"></i> {{ result.exam_schedule.start_time }}
+                                </p>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h4 style="color: #3498db;">{{ result.marks_obtained }}/{{ result.total_marks }}</h4>
+                                    <small class="text-muted">{{ result.percentage|floatformat:1 }}%</small>
+                                </div>
+                            </div>
+                            <div class="col-md-2 text-end">
+                                {% if result.status == 'passed' %}
+                                    <span class="badge bg-success">PASSED</span>
+                                {% else %}
+                                    <span class="badge bg-danger">FAILED</span>
+                                {% endif %}
+                                <a href="#" class="btn btn-sm btn-info mt-2">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> You haven't taken any exams yet.
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Summary Statistics -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Exams</h5>
+                    <h3 style="color: #3498db;">5</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Passed</h5>
+                    <h3 style="color: #27ae60;">4</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Average Score</h5>
+                    <h3 style="color: #f39c12;">78.5%</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

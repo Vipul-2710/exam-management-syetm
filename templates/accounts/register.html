@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - Exam Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <h3 class="card-title text-center mb-4" style="color: #2c3e50;">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </h3>
+
+                    <div class="mb-4">
+                        <label class="form-label"><strong>Select Role:</strong></label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="role" id="role_student" value="student" checked>
+                            <label class="btn btn-outline-primary" for="role_student">
+                                👨‍🎓 Student
+                            </label>
+
+                            <input type="radio" class="btn-check" name="role" id="role_admin" value="admin">
+                            <label class="btn btn-outline-primary" for="role_admin">
+                                👨‍💼 Admin
+                            </label>
+                        </div>
+                    </div>
+
+                    <form method="post" id="registrationForm" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.first_name.id_for_label }}" class="form-label">
+                                    <i class="fas fa-user"></i> First Name
+                                </label>
+                                {{ form.first_name }}
+                                {% if form.first_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.first_name.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.last_name.id_for_label }}" class="form-label">
+                                    <i class="fas fa-user"></i> Last Name
+                                </label>
+                                {{ form.last_name }}
+                                {% if form.last_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.last_name.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="invalid-feedback d-block">{{ form.email.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.username.id_for_label }}" class="form-label">
+                                <i class="fas fa-at"></i> Username
+                            </label>
+                            {{ form.username }}
+                            {% if form.username.errors %}
+                                <div class="invalid-feedback d-block">{{ form.username.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div id="studentFields" style="display: block;">
+                            <div class="mb-3">
+                                <label for="enrollment_number" class="form-label">
+                                    <i class="fas fa-id-card"></i> Enrollment Number
+                                </label>
+                                <input type="text" class="form-control" name="enrollment_number" id="enrollment_number" placeholder="e.g., 2024001" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="department" class="form-label">
+                                        <i class="fas fa-building"></i> Department
+                                    </label>
+                                    <input type="text" class="form-control" name="department" id="department" placeholder="e.g., CS" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="semester" class="form-label">
+                                        <i class="fas fa-calendar"></i> Semester
+                                    </label>
+                                    <select class="form-control" name="semester" id="semester" required>
+                                        <option value="">Select Semester</option>
+                                        <option value="1">Semester 1</option>
+                                        <option value="2">Semester 2</option>
+                                        <option value="3">Semester 3</option>
+                                        <option value="4">Semester 4</option>
+                                        <option value="5">Semester 5</option>
+                                        <option value="6">Semester 6</option>
+                                        <option value="7">Semester 7</option>
+                                        <option value="8">Semester 8</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.password1.id_for_label }}" class="form-label">
+                                    <i class="fas fa-lock"></i> Password
+                                </label>
+                                {{ form.password1 }}
+                                {% if form.password1.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.password1.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.password2.id_for_label }}" class="form-label">
+                                    <i class="fas fa-lock"></i> Confirm Password
+                                </label>
+                                {{ form.password2 }}
+                                {% if form.password2.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.password2.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 mb-3">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                    </form>
+
+                    <hr>
+
+                    <p class="text-center mb-0">
+                        Already have an account?
+                        <a href="{% url 'login' %}" class="text-decoration-none">
+                            <strong>Login here</strong>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('role_student').addEventListener('change', function() {
+        document.getElementById('studentFields').style.display = 'block';
+        document.querySelectorAll('#studentFields input, #studentFields select').forEach(el => el.required = true);
+    });
+    document.getElementById('role_admin').addEventListener('change', function() {
+        document.getElementById('studentFields').style.display = 'none';
+        document.querySelectorAll('#studentFields input, #studentFields select').forEach(el => el.required = false);
+    });
+</script>
+{% endblock %}

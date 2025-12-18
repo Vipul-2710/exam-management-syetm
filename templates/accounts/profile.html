@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - Exam Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-user"></i> User Profile</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Profile Information -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">First Name</h6>
+                            <p class="h5">{{ user.first_name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Last Name</h6>
+                            <p class="h5">{{ user.last_name }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Email</h6>
+                            <p class="h5">{{ user.email }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Username</h6>
+                            <p class="h5">{{ user.username }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Role</h6>
+                            <p class="h5">
+                                {% if user.is_admin_user %}
+                                    <span class="badge badge-admin">ADMIN</span>
+                                {% else %}
+                                    <span class="badge badge-student">STUDENT</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Member Since</h6>
+                            <p class="h5">{{ user.date_joined|date:"M d, Y" }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Student Profile Info -->
+                    {% if user.is_student_user and user.student_profile %}
+                        <hr>
+                        <h5 class="mb-3"><i class="fas fa-book"></i> Student Information</h5>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h6 class="text-muted">Enrollment Number</h6>
+                                <p class="h5">{{ user.student_profile.enrollment_number }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-muted">Department</h6>
+                                <p class="h5">{{ user.student_profile.department }}</p>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h6 class="text-muted">Semester</h6>
+                                <p class="h5">{{ user.student_profile.semester }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-muted">Contact Number</h6>
+                                <p class="h5">{{ user.student_profile.contact_number|default:"Not provided" }}</p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <hr>
+                    
+                    <div class="btn-group w-100" role="group">
+                        <a href="{% url 'profile_update' %}" class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

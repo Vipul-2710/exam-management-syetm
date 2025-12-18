@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Student Dashboard - Exam Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h2 class="mb-4">
+                <i class="fas fa-home"></i> My Dashboard
+            </h2>
+            <p class="text-muted">
+                Welcome back! Here are your assigned exams and important information.
+            </p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card" style="border-left: 4px solid #3498db;">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Total Exams</h5>
+                    <h2 class="card-text" style="color: #3498db;">8</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card" style="border-left: 4px solid #2ecc71;">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Upcoming Exams</h5>
+                    <h2 class="card-text" style="color: #2ecc71;">3</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card" style="border-left: 4px solid #f39c12;">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Past Exams</h5>
+                    <h2 class="card-text" style="color: #f39c12;">5</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Exams -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h4 class="mb-3">
+                <i class="fas fa-clock"></i> Upcoming Exams
+            </h4>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card h-100 border-success" style="border-width: 2px;">
+                <div class="card-body">
+                    <h5 class="card-title text-success">
+                        <i class="fas fa-book"></i> Python Programming
+                    </h5>
+                    <p class="card-text text-muted">
+                        <small>
+                            <i class="fas fa-calendar"></i> 2025-12-20<br>
+                            <i class="fas fa-clock"></i> 10:00 AM - 11:30 AM<br>
+                            <i class="fas fa-hourglass"></i> Duration: 90 min<br>
+                            <i class="fas fa-star"></i> Total Marks: 50
+                        </small>
+                    </p>
+                    <a href="#" class="btn btn-success btn-sm w-100">
+                        <i class="fas fa-play"></i> Take Exam
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card h-100 border-success" style="border-width: 2px;">
+                <div class="card-body">
+                    <h5 class="card-title text-success">
+                        <i class="fas fa-book"></i> Data Structures
+                    </h5>
+                    <p class="card-text text-muted">
+                        <small>
+                            <i class="fas fa-calendar"></i> 2025-12-22<br>
+                            <i class="fas fa-clock"></i> 02:00 PM - 03:30 PM<br>
+                            <i class="fas fa-hourglass"></i> Duration: 90 min<br>
+                            <i class="fas fa-star"></i> Total Marks: 50
+                        </small>
+                    </p>
+                    <a href="#" class="btn btn-success btn-sm w-100">
+                        <i class="fas fa-play"></i> Take Exam
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card h-100 border-success" style="border-width: 2px;">
+                <div class="card-body">
+                    <h5 class="card-title text-success">
+                        <i class="fas fa-book"></i> Web Development
+                    </h5>
+                    <p class="card-text text-muted">
+                        <small>
+                            <i class="fas fa-calendar"></i> 2025-12-25<br>
+                            <i class="fas fa-clock"></i> 11:00 AM - 12:30 PM<br>
+                            <i class="fas fa-hourglass"></i> Duration: 90 min<br>
+                            <i class="fas fa-star"></i> Total Marks: 60
+                        </small>
+                    </p>
+                    <a href="#" class="btn btn-success btn-sm w-100">
+                        <i class="fas fa-play"></i> Take Exam
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Past Exams -->
+    <div class="row mb-4 mt-4">
+        <div class="col-md-12">
+            <h4 class="mb-3">
+                <i class="fas fa-history"></i> Past Exams
+            </h4>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card h-100 border-secondary" style="border-width: 1px;">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">
+                        <i class="fas fa-book"></i> Database Systems
+                    </h5>
+                    <p class="card-text text-muted">
+                        <small>
+                            <i class="fas fa-calendar"></i> 2025-11-15<br>
+                            <i class="fas fa-check-circle"></i> Completed
+                        </small>
+                    </p>
+                    <a href="#" class="btn btn-info btn-sm w-100">
+                        <i class="fas fa-eye"></i> View Result
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card h-100 border-secondary" style="border-width: 1px;">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">
+                        <i class="fas fa-book"></i> Operating Systems
+                    </h5>
+                    <p class="card-text text-muted">
+                        <small>
+                            <i class="fas fa-calendar"></i> 2025-11-10<br>
+                            <i class="fas fa-check-circle"></i> Completed
+                        </small>
+                    </p>
+                    <a href="#" class="btn btn-info btn-sm w-100">
+                        <i class="fas fa-eye"></i> View Result
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card h-100 border-secondary" style="border-width: 1px;">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">
+                        <i class="fas fa-book"></i> Algorithms
+                    </h5>
+                    <p class="card-text text-muted">
+                        <small>
+                            <i class="fas fa-calendar"></i> 2025-11-05<br>
+                            <i class="fas fa-check-circle"></i> Completed
+                        </small>
+                    </p>
+                    <a href="#" class="btn btn-info btn-sm w-100">
+                        <i class="fas fa-eye"></i> View Result
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <h4 class="mb-3"><i class="fas fa-link"></i> Quick Links</h4>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-3 mb-3">
+            <a href="#" class="btn btn-outline-primary w-100 h-100 py-3">
+                <i class="fas fa-clipboard-list fa-lg"></i><br>
+                <small>Attendance Report</small>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-3">
+            <a href="#" class="btn btn-outline-primary w-100 h-100 py-3">
+                <i class="fas fa-history fa-lg"></i><br>
+                <small>Exam History</small>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-3">
+            <a href="#" class="btn btn-outline-primary w-100 h-100 py-3">
+                <i class="fas fa-file-alt fa-lg"></i><br>
+                <small>Projects</small>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-3">
+            <a href="#" class="btn btn-outline-primary w-100 h-100 py-3">
+                <i class="fas fa-chart-bar fa-lg"></i><br>
+                <small>Performance</small>
+            </a>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Important:</strong> Exams can only be taken during the scheduled time. Make sure you have a stable internet connection.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

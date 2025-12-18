@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Attendance Report - Exam Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h2><i class="fas fa-file-alt"></i> Attendance Report</h2>
+            <p class="text-muted">View your attendance records across all exams</p>
+        </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card" style="border-left: 4px solid #3498db;">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Exams</h5>
+                    <h3 style="color: #3498db;">8</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card" style="border-left: 4px solid #27ae60;">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Present</h5>
+                    <h3 style="color: #27ae60;">7</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card" style="border-left: 4px solid #e74c3c;">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Absent</h5>
+                    <h3 style="color: #e74c3c;">1</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Percentage -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="mb-3">Overall Attendance</h5>
+            <div class="progress" style="height: 30px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: 87.5%">
+                    87.5%
+                </div>
+            </div>
+            <small class="text-muted">7 out of 8 exams attended</small>
+        </div>
+    </div>
+
+    <!-- Detailed Attendance Table -->
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th><i class="fas fa-book"></i> Subject</th>
+                        <th><i class="fas fa-calendar"></i> Date</th>
+                        <th><i class="fas fa-clock"></i> Time</th>
+                        <th><i class="fas fa-check"></i> Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Introduction to Programming</td>
+                        <td>2025-12-20</td>
+                        <td>10:00 AM - 11:30 AM</td>
+                        <td><span class="badge bg-success">Present</span></td>
+                    </tr>
+                    <tr>
+                        <td>Data Structures</td>
+                        <td>2025-12-22</td>
+                        <td>2:00 PM - 3:30 PM</td>
+                        <td><span class="badge bg-success">Present</span></td>
+                    </tr>
+                    <tr>
+                        <td>Web Development</td>
+                        <td>2025-12-25</td>
+                        <td>11:00 AM - 12:30 PM</td>
+                        <td><span class="badge bg-danger">Absent</span></td>
+                    </tr>
+                    <tr>
+                        <td>Database Systems</td>
+                        <td>2025-11-15</td>
+                        <td>9:00 AM - 10:30 AM</td>
+                        <td><span class="badge bg-success">Present</span></td>
+                    </tr>
+                    <tr>
+                        <td>Operating Systems</td>
+                        <td>2025-11-10</td>
+                        <td>3:00 PM - 4:30 PM</td>
+                        <td><span class="badge bg-success">Present</span></td>
+                    </tr>
+                    <tr>
+                        <td>Algorithms</td>
+                        <td>2025-11-05</td>
+                        <td>2:00 PM - 3:30 PM</td>
+                        <td><span class="badge bg-success">Present</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}
